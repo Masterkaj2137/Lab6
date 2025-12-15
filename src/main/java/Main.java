@@ -14,6 +14,7 @@ Poniższe zadania będą się sprowadzały do modyfikacji bazowego kodu. Proces 
 
 import java.io.IOException;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 class WrongStudentName extends Exception { }
 class WrongAge extends Exception { } 
@@ -42,6 +43,10 @@ class Main {
             }
             catch(WrongDateOfBirth e){
                 System.out.println("Błędna data urodzenia, poprawny format to DD-MM-YYYY.");
+            }
+            catch(InputMismatchException e){
+                System.out.println("Podano nieprawidłowy format! Proszę wpisać cyfrę.");
+                scan.nextLine();
             }
         }
     }
