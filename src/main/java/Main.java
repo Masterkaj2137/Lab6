@@ -64,7 +64,7 @@ class Main {
     public static int ReadAge() throws WrongAge{
         System.out.println("Podaj wiek: ");
         int age = scan.nextInt();
-        scan.NextLine();
+        scan.nextLine();
 
         if (age < 1 || age > 99){
             throw new WrongAge();
@@ -74,7 +74,7 @@ class Main {
     }
     public static void exercise1() throws IOException, WrongStudentName, WrongAge {
         var name = ReadName();
-        System.out.println("Podaj wiek: ");
+        //System.out.println("Podaj wiek: ");
         var age = ReadAge();
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
         var date = scan.nextLine();
