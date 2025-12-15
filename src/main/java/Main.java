@@ -19,6 +19,7 @@ import java.util.InputMismatchException;
 class WrongStudentName extends Exception { }
 class WrongAge extends Exception { } 
 class WrongDateOfBirth extends Exception { }
+class WrongOption extends Exception { }
 
 class Main {
     public static Scanner scan = new Scanner(System.in);
@@ -31,7 +32,7 @@ class Main {
                     case 1: exercise1(); break;
                     case 2: exercise2(); break;
                     case 3: exercise3(); break;
-                    default: return;
+                    case 0: return;
                 }
             } catch(IOException e) {
 
@@ -48,16 +49,24 @@ class Main {
                 System.out.println("Podano nieprawidłowy format! Proszę wpisać cyfrę.");
                 scan.nextLine();
             }
+            catch(WrongOption e){
+                System.out.println("Podano błedny numer opcji.");
+            }
         }
     }
 
-    public static int menu() {
-        System.out.println("Wciśnij:");
+    public static int menu() throws WrongOption {
+        System.out.println("\nWciśnij:");
         System.out.println("1 - aby dodać studenta");
         System.out.println("2 - aby wypisać wszystkich studentów");
         System.out.println("3 - aby wyszukać studenta po imieniu");
         System.out.println("0 - aby wyjść z programu");
-        return scan.nextInt();
+        int option = scan.nextInt();
+
+        if(option < 0 || option > 3){
+            throw new WrongOption();
+        }
+        return option;
     }
 
     public static String ReadName() throws WrongStudentName {
