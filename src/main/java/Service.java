@@ -24,7 +24,12 @@ public class Service {
             line = reader.readLine();
             if(line == null)
                 break;
-            ret.add(Student.Parse(line));
+            try{
+                ret.add(Student.Parse(line));
+            } catch (Exception e){
+                System.out.println("Napotkano błędne dane w pliku. Przerwano wczytywanie danych.");
+                break;
+            }
         }
         reader.close();
         return ret;
